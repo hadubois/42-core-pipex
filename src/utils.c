@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 11:06:15 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/28 19:02:06 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 20:21:51 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,6 @@ char	*find_path(char *cmd, char *envp[])
 	i = 0;
 	while (envp[i] && !ft_strnstr(envp[i], "PATH=", 5))
 		i++;
-	printf("[%s]\n", envp[i]);
 	tab = ft_split(envp[i], ':');
 	if (!tab)
 		return (printf("1\n"), NULL);
