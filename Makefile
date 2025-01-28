@@ -20,11 +20,12 @@ CFLAGS = -Wall -Wextra -Werror -I$(INCDIR)
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJ) -L ./lib -lft
+	@ cd ./lib/libft && make
+	@ $(CC) $(CFLAGS) -o $(NAME) $(OBJ) -L./lib/libft -lft
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
-	@mkdir -p $(@D)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@ mkdir -p $(@D)
+	@ $(CC) $(CFLAGS) -c $< -o $@
 
 $(OBJDIR):
 	@mkdir -p $(OBJDIR)

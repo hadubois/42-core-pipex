@@ -6,18 +6,23 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/12 20:18:14 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/21 11:15:53 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 08:26:53 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 4
+# endif
+
 # include <unistd.h>
 # include <stdlib.h>
-# include "get_next_line.h"
-# include "ft_printf.h"
+# include <fcntl.h>
+# include <stdarg.h>
 
+//libft
 int		ft_isalpha(int c);
 int		ft_isdigit(int c);
 int		ft_isalnum(int c);
@@ -50,5 +55,19 @@ void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
+
+//get_next_line
+char	*get_next_line(int fd);
+char	*ft_strchr(const char *s, int c);
+char	*ft_strjoin(const char *s1, const char *s2);
+char	*ft_strdup(const char *s);
+
+//ft_printf
+int		ft_putchar(char c);
+int		ft_putstr(char *s);
+int		ft_putnbr(int n);
+int		ft_putnbr_unsigned(unsigned int n);
+int		ft_putnbr_hex(unsigned long n, int up_base);
+int		ft_printf(const char *format, ...);
 
 #endif

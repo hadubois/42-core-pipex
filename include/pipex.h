@@ -6,7 +6,7 @@
 # include <stdio.h>
 # include <fcntl.h>
 # include <sys/wait.h>
-# include "libft.h"
+# include "../lib/libft/include/libft.h"
 
 typedef struct s_data
 {

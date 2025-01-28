@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 15:18:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/26 06:59:57 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 16:57:41 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,12 +35,13 @@ char	*find_path(char *cmd, char *envp[])
 	i = 0;
 	while (envp[i] && !ft_strnstr(envp[i], "PATH=", 5))
 		i++;
+	printf("[%s]\n", envp[i]);
 	tab = ft_split(envp[i], ':');
 	if (!tab)
-		return (NULL);
+		return (printf("1\n"), NULL);
 	cmd = ft_strjoin("/", cmd);
 	if (!cmd)
-		return (NULL);
+		return (printf("2\n"), NULL);
 	i = 0;
 	while (tab[i])
 	{
@@ -48,25 +49,38 @@ char	*find_path(char *cmd, char *envp[])
 		tab[i] = ft_strjoin(tab[i], cmd);
 		free(temp);
 		if (!tab[i])
-			return (NULL);
+			return (printf("3\n"), NULL);
 		++i;
 	}
-	for (int j = 0; tab[j]; j++)
-		printf("%d. %s\n", j, tab[j]);
 	i = 0;
 	while (tab[i] && access(tab[i], F_OK) == -1)
 		++i;
+	for (int x = 0; tab[x]; ++x)
+		ft_printf("%s\n", tab[x]);
+	if(!tab[i])
+		return (printf("4\n"), NULL);
 	path = tab[i];
-	printf(">>%s\n", tab[i]);
 	free_split(tab);
 	free(cmd);
 	return (path);
+}
+
+char	**set_argv(char *cmd)
+{
+	char	**res;
+	
+	res = ft_split(cmd, ' ');
+	if (!res)
+		return (NULL);
+	return (res);
 }
 
 int	main(int ac, char *av[], char *envp[])
 { int		infile_fd; int		outfile_fd; int		pipe_fd[2];
 	pid_t	pid1;
 	pid_t	pid2;
+	char	*path;
+	char	**argv;
 
 	(void)pid1;
 	(void)pid2;
@@ -81,8 +95,16 @@ int	main(int ac, char *av[], char *envp[])
 	if (pipe(pipe_fd) == -1)
 		return (perror("pipe_fd\n"), EXIT_FAILURE);
 
-	if (!find_path(av[2], envp))
-		return (perror("bin not found\n"), EXIT_FAILURE);
+	argv = set_argv(av[2]);
+	if (!argv)
+		return (close(infile_fd), close(outfile_fd), close(pipe_fd[0]), close(pipe_fd[1]), perror("echec when setting ARGS\n"), EXIT_FAILURE);
+	path = find_path(argv[0], envp);
+	if (!path)
+		return (free_split(argv), close(infile_fd), close(outfile_fd), close(pipe_fd[0]), close(pipe_fd[1]), perror("bin not found\n"), EXIT_FAILURE);
+
+	execve(path, argv, envp);
+
+	free_split(argv);
 	close(infile_fd);
 	close(outfile_fd);
 	close(pipe_fd[0]);
