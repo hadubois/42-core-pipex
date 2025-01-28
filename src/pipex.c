@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/21 11:06:15 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/23 15:35:43 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/28 18:49:08 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	create_pipe(t_data *data)
 	return (1);
 }
 
-int	create_child()
+pid_t	create_child()
 {
 	pid_t	pid;
 
