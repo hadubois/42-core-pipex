@@ -9,8 +9,6 @@ INCDIR = include
 
 SRC = \
 	main.c \
-	pipex.c \
-	utils.c \
 
 OBJ = $(SRC:%.c=$(OBJDIR)/%.o)
 
