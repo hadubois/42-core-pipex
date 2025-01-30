@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pipex.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/01/30 07:58:08 by hadubois          #+#    #+#             */
+/*   Updated: 2025/01/30 07:58:10 by hadubois         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PIPEX_H
 # define PIPEX_H
 
@@ -11,6 +23,5 @@
 # include "../lib/libft/include/libft.h"
 
 char	*find_path(char *cmd, char *envp[]);
-char	**set_argv(char *cmd);
 void	free_split(char **tab);
 #endif

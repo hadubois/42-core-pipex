@@ -7,8 +7,7 @@ SRCDIR = src
 OBJDIR = obj
 INCDIR = include
 
-SRC = \
-	main.c \
+SRC = pipex.c pipex_utils.c handle_execve.c
 
 OBJ = $(SRC:%.c=$(OBJDIR)/%.o)
 
