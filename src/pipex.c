@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 15:18:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 09:12:13 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/30 11:56:27 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ void	handle_child1(t_data *data, char **av, char **envp)
 		close_and_free_all(data);
 		exit(0);
 	}
+	printf("The path to cmd1: %s\n", path);
 	dup2(data->infile_fd, STDIN_FILENO);
 	dup2(data->pipe_fd[1], STDOUT_FILENO);
 	close_and_free_all(data);
@@ -59,6 +60,7 @@ void	handle_child2(t_data *data, char **av, char **envp)
 		free_split(cmd_av);
 		exit(0);
 	}
+	printf("The path to cmd2: %s\n", path);
 	dup2(data->pipe_fd[0], STDIN_FILENO);
 	dup2(data->outfile_fd, STDOUT_FILENO);
 	close_and_free_all(data);
@@ -77,8 +79,6 @@ int	main(int ac, char *av[], char *envp[])
 	data = malloc(sizeof(t_data));
 	if (!data || !open_files(data, av))
 		return (perror("Error"), EXIT_FAILURE);
-	if (data->outfile_fd == -1)
-		return (perror("Error\nopen(outfile)"), EXIT_FAILURE);
 	if (pipe(data->pipe_fd) == -1)
 		return (perror("Error\nImpossible to create pipe"), EXIT_FAILURE);
 	pid1 = fork();
@@ -90,7 +90,7 @@ int	main(int ac, char *av[], char *envp[])
 	if (pid2 == -1)
 		return (perror("fork()"), EXIT_FAILURE);
 	if (pid2 == 0)
-		handle_child1(data, av, envp);
+		handle_child2(data, av, envp);
 	close_and_free_all(data);
 	waitpid(pid1, NULL, 0);
 	waitpid(pid2, NULL, 0);

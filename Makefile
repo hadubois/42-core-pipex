@@ -28,9 +28,11 @@ $(OBJDIR):
 	@mkdir -p $(OBJDIR)
 
 clean:
+	@ cd ./lib/libft && make clean
 	rm -rf $(OBJDIR)
 
 fclean: clean
+	@ cd ./lib/libft && make fclean
 	rm -f $(NAME)
 
 re: fclean all
