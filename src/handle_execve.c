@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 07:53:55 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 08:02:09 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/30 09:07:14 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,5 @@ char	*find_path(char *cmd, char *envp[])
 	if (i == -1)
 		return (free_split(tab), NULL);
 	path = ft_strdup(tab[i]);
-	fprintf(stderr, "the path is {%s}\n", path);
-	free_split(tab);
-	return (path);
+	return (free_split(tab), path);
 }
