@@ -6,11 +6,21 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 15:18:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 11:56:27 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/30 13:01:38 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/pipex.h"
+
+void	exit_without_path(t_data *data, char **cmd_av)
+{
+		close_and_free_all(data);
+		ft_putstr_fd("zsh: no such file or directory: ", STDERR_FILENO);
+		ft_putstr_fd(cmd_av[0] , STDERR_FILENO);
+		ft_putstr_fd("\n", STDERR_FILENO);
+		free_split(cmd_av);
+		exit(0);
+}
 
 void	handle_child1(t_data *data, char **av, char **envp)
 {
@@ -28,10 +38,7 @@ void	handle_child1(t_data *data, char **av, char **envp)
 	}
 	path = find_path(cmd_av[0], envp);
 	if (!path)
-	{
-		close_and_free_all(data);
-		exit(0);
-	}
+		exit_without_path(data, cmd_av);
 	printf("The path to cmd1: %s\n", path);
 	dup2(data->infile_fd, STDIN_FILENO);
 	dup2(data->pipe_fd[1], STDOUT_FILENO);
@@ -50,6 +57,8 @@ void	handle_child2(t_data *data, char **av, char **envp)
 	if (!cmd_av || !av[3][0])
 	{
 		close_and_free_all(data);
+		free_split(cmd_av);
+		errno = ENOENT;
 		perror("Error\nsplit() fail");
 		exit(0);
 	}

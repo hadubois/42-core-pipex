@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 07:53:55 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 11:50:51 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/30 12:36:56 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,16 +35,21 @@ char	**add_cmd_to_path(char **tab, char *cmd)
 	return (tab);
 }
 
-int	check_access_to_cmd(char **tab)
+char	*check_access_to_cmd(char **tab, char *cmd)
 {
-	int	i;
+	int		i;
+	char	*path;
 
 	i = 0;
 	while (tab[i] && access(tab[i], F_OK) == -1)
 		++i;
-	if (!tab[i])
-		return (perror("Error\nCommand not found"), -1);
-	return (i);
+	if (!tab[i] && access(cmd, F_OK) == -1)
+		return (NULL);
+	if (tab[i])
+		path = ft_strdup(tab[i]);
+	else
+		path = ft_strdup(cmd);
+	return (path);
 }
 
 char	*find_path(char *cmd, char *envp[])
@@ -68,9 +73,8 @@ char	*find_path(char *cmd, char *envp[])
 	tab = add_cmd_to_path(tab, cmd);
 	if (!tab)
 		return (NULL);
-	i = check_access_to_cmd(tab);
-	if (i == -1)
+	path = check_access_to_cmd(tab, cmd);
+	if (!path)
 		return (free_split(tab), NULL);
-	path = ft_strdup(tab[i]);
 	return (free_split(tab), path);
 }

@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 07:52:51 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 10:48:08 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/30 13:06:25 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	open_files(t_data *data, char **av)
 	data->infile_fd = open(av[1], O_RDONLY);
 	if (data->infile_fd == -1)
 		return (0);
-	data->outfile_fd = open(av[4], O_WRONLY | O_CREAT | O_TRUNC, 0666);
+	data->outfile_fd = open(av[4], O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (data->outfile_fd == -1)
 		return (0);
 	return (1);
