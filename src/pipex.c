@@ -6,29 +6,18 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 15:18:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 15:30:58 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/31 09:56:44 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../include/pipex.h"
-
-void	exit_without_path(t_data *data, char **cmd_av)
-{
-	close_and_free_all(data);
-	ft_putstr_fd("zsh: no such file or directory: ", STDERR_FILENO);
-	ft_putstr_fd(cmd_av[0], STDERR_FILENO);
-	ft_putstr_fd("\n", STDERR_FILENO);
-	free_split(cmd_av);
-	exit(127);
-}
 
 void	handle_child1(t_data *data, char **av, char **envp)
 {
 	char	*path;
 	char	**cmd_av;
 
-	if (!data->infile_fd)
-		exit(1);
+	check_fd_error(data->infile_fd, data);
 	cmd_av = ft_split(av[2], ' ');
 	if (!cmd_av || !cmd_av[0])
 	{
@@ -54,8 +43,7 @@ void	handle_child2(t_data *data, char **av, char **envp)
 	char	*path;
 	char	**cmd_av;
 
-	if (!data->outfile_fd)
-		exit(1);
+	check_fd_error(data->infile_fd, data);
 	cmd_av = ft_split(av[3], ' ');
 	if (!cmd_av || !av[3][0])
 	{
@@ -76,14 +64,6 @@ void	handle_child2(t_data *data, char **av, char **envp)
 	exit(1);
 }
 
-void	init_data(t_data *data)
-{
-	data->infile_fd = 0;
-	data->outfile_fd = 0;
-	data->pipe_fd[0] = 0;
-	data->pipe_fd[1] = 0;
-}
-
 int	main(int ac, char *av[], char *envp[])
 {
 	t_data	*data;
@@ -95,8 +75,7 @@ int	main(int ac, char *av[], char *envp[])
 	if (!data)
 		return (perror("Error"), EXIT_FAILURE);
 	init_data(data);
-	if(open_files(data, av) > 0)
-		handle_open_error(av[2]);
+	open_files(data, av);
 	if (pipe(data->pipe_fd) == -1)
 		return (perror("Error: impossible to create pipe"), EXIT_FAILURE);
 	pid1 = fork();

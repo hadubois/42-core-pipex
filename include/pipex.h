@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 07:58:08 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/30 15:28:45 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/31 09:55:32 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,10 +30,18 @@ typedef struct s_data
 
 }	t_data;
 
+//handle_error
 void	handle_args_error(int ac);
-int		open_files(t_data *data, char **av);
-void	free_split(char **split);
-void	close_and_free_all(t_data *data);
-
+void	check_fd_error(int fd, t_data *data);
+void	handle_permission_error(char *file_name);
+void	exit_without_path(t_data *data, char **cmd_av);
+//handle_execve
+char	**add_cmd_to_path(char **tab, char *cmd);
+char	*check_access_to_cmd(char **tab, char *cmd);
 char	*find_path(char *cmd, char *envp[]);
+//pipex_utils
+void	open_files(t_data *data, char **av);
+void	init_data(t_data *data);
+void	close_and_free_all(t_data *data);
+void	free_split(char **split);
 #endif

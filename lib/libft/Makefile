@@ -43,10 +43,8 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 
 clean:
 	@ rm -rf $(OBJDIR)
-	@ echo "clean libft $(GREEN)O.K$(RESET)"
 
 fclean: clean
-	@ echo "fclean libft $(GREEN)O.K$(RESET)"
 	@ rm -f $(NAME)
 
 re: fclean all
