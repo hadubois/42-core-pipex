@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/22 15:18:06 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/31 09:56:44 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/31 11:18:39 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,16 @@ void	handle_child1(t_data *data, char **av, char **envp)
 		close_and_free_all(data);
 		free_split(cmd_av);
 		errno = ENOENT;
-		perror("Error: split() fail");
+		perror("Error: ft_split()");
 		exit(1);
 	}
 	path = find_path(cmd_av[0], envp);
 	if (!path)
 		exit_without_path(data, cmd_av);
-	dup2(data->infile_fd, STDIN_FILENO);
-	dup2(data->pipe_fd[1], STDOUT_FILENO);
+	if (dup2(data->infile_fd, STDIN_FILENO) == -1)
+		handle_dup2_error(data, cmd_av);
+	if (dup2(data->pipe_fd[1], STDOUT_FILENO) == -1)
+		handle_dup2_error(data, cmd_av);
 	close_and_free_all(data);
 	execve(path, cmd_av, envp);
 	free_split(cmd_av);
@@ -43,7 +45,7 @@ void	handle_child2(t_data *data, char **av, char **envp)
 	char	*path;
 	char	**cmd_av;
 
-	check_fd_error(data->infile_fd, data);
+	check_fd_error(data->outfile_fd, data);
 	cmd_av = ft_split(av[3], ' ');
 	if (!cmd_av || !av[3][0])
 	{
@@ -56,8 +58,10 @@ void	handle_child2(t_data *data, char **av, char **envp)
 	path = find_path(cmd_av[0], envp);
 	if (!path)
 		exit_without_path(data, cmd_av);
-	dup2(data->pipe_fd[0], STDIN_FILENO);
-	dup2(data->outfile_fd, STDOUT_FILENO);
+	if (dup2(data->pipe_fd[0], STDIN_FILENO) == -1)
+		handle_dup2_error(data, cmd_av);
+	if (dup2(data->outfile_fd, STDOUT_FILENO) == -1)
+		handle_dup2_error(data, cmd_av);
 	close_and_free_all(data);
 	execve(path, cmd_av, envp);
 	free_split(cmd_av);

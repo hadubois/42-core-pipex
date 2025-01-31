@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/30 07:58:08 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/31 09:55:32 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/31 11:18:11 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	handle_args_error(int ac);
 void	check_fd_error(int fd, t_data *data);
 void	handle_permission_error(char *file_name);
 void	exit_without_path(t_data *data, char **cmd_av);
+void	handle_dup2_error(t_data *data, char **cmd_av);
 //handle_execve
 char	**add_cmd_to_path(char **tab, char *cmd);
 char	*check_access_to_cmd(char **tab, char *cmd);

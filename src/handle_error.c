@@ -6,7 +6,7 @@
 /*   By: hadubois <hadubois@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/31 09:33:03 by hadubois          #+#    #+#             */
-/*   Updated: 2025/01/31 09:55:16 by hadubois         ###   ########.fr       */
+/*   Updated: 2025/01/31 11:17:59 by hadubois         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,20 @@ void	handle_permission_error(char *file_name)
 void	exit_without_path(t_data *data, char **cmd_av)
 {
 	close_and_free_all(data);
-	ft_putstr_fd("zsh: no such file or directory: ", STDERR_FILENO);
+	if (!ft_strchr(cmd_av[0], '/'))
+		ft_putstr_fd("zsh: command not found: ", STDERR_FILENO);
+	else
+		ft_putstr_fd("zsh: no such file or directory: ", STDERR_FILENO);
 	ft_putstr_fd(cmd_av[0], STDERR_FILENO);
 	ft_putstr_fd("\n", STDERR_FILENO);
 	free_split(cmd_av);
 	exit(127);
+}
+
+void	handle_dup2_error(t_data *data, char **cmd_av)
+{
+	close_and_free_all(data);
+	free_split(cmd_av);
+	perror("Error: dup2()");
+	exit(1);
 }

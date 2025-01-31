@@ -26,7 +26,7 @@ $(NAME): $(OBJ)
 	@ $(CC) $(CFLAGS) -o $(NAME) $(OBJ) -L./lib/libft -lft
 	@ echo "\n┌―――――――――――――――――――――――――――┐"
 	@ echo "│        pipex $(GREEN)READY$(RESET)        │"
-	@ echo "└―――――――――――――――――――――――――――┘"
+	@ echo "└―――――――――――――――――――――――――――┘\n"
 
 $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
 	@ mkdir -p $(@D)
